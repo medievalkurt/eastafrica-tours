@@ -53,7 +53,7 @@ const slug = p => p.toLowerCase().replace(/’/g, "").replace(/[^a-z0-9]+/g, "-"
 function card(p) {
   return `<li><div class="photo"><span>Photo coming soon</span>
     <img src="images/${slug(p)}.jpg" alt="${p}" onerror="this.remove()"></div>
-    <div class="text"><h3>${p}</h3><p>${info[p] || ""}</p>
+    <div class="text"><h3>${p}</h3><p>${info[p] || ""}</p><a href="destination.html?place=${slug(p)}">View details and photos</a>
     <button type="button" data-place="${p}">Show on map</button>
     <a href="https://www.google.com/maps/search/?api=1&query=${query(p)}" target="_blank" rel="noopener">Open in Google Maps</a></div></li>`;
 }
