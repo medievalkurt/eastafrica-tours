@@ -30,6 +30,14 @@
   .choices button, .book { transition: transform .2s, box-shadow .2s; }
   .choices button:hover, .book:hover { transform: translateY(-6px); box-shadow: 0 10px 22px #0004; }
 </style>
+<style>
+  body { background: linear-gradient(#0a1e1488, #0a1e14aa), url("images/savannah.jpg") center/cover fixed, var(--green); }
+  header { background: transparent; }
+  .choices button, #detail { background: #ffffff26; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid #ffffff66; color: #fff; }
+  .choices button[aria-pressed="true"] { background: #d99a2bbb; color: #1d2a22; }
+  #detail h2 { color: #fff; }
+  #detail li { background: #ffffffe6; color: #1d2a22; }
+</style>
 </head>
 <body>
 <header>
