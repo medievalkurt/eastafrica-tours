@@ -5,21 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Choose your circuit | Retro Tours</title>
 <style>
-  body{margin:0;font-family:system-ui,sans-serif;background:#fff;color:#1d2a22;line-height:1.5}
-  main{max-width:860px;margin:auto;padding:24px 18px 60px}
-  a{color:#1f5c3d}
-  .choices{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-  .choices button{font:inherit;padding:10px 16px;border:2px solid #1f5c3d;border-radius:24px;background:#fff;color:#1f5c3d;cursor:pointer}
-  .choices button[aria-pressed="true"]{background:#1f5c3d;color:#fff}
-  #detail{border-left:6px solid #c8912e;padding:4px 20px}
-  .book{display:inline-block;background:#c8912e;color:#1d2a22;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600}
+  :root{--green:#173f2c;--gold:#d99a2b;--ink:#1d2a22;--mist:#f3f6f2}
+  body{margin:0;font-family:system-ui,sans-serif;background:var(--mist);color:var(--ink);line-height:1.6}
+  header{background:linear-gradient(rgba(10,30,20,.55),rgba(10,30,20,.7)),url("images/savannah.jpg") center/cover,var(--green);color:#fff;padding:20px 18px 90px}
+  .wrap,main{max-width:900px;margin:auto}
+  header a{color:#fff}
+  h1{font-family:Georgia,serif;font-size:clamp(2rem,6vw,3.5rem);line-height:1.15;margin:48px 0 8px}
+  main{position:relative;margin-top:-50px;padding:0 18px 60px}
+  .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .choices button{font:inherit;font-weight:600;text-align:left;padding:22px 16px;border:0;border-bottom:5px solid transparent;border-radius:10px;background:#fff;color:var(--green);box-shadow:0 4px 14px #0002;cursor:pointer}
+  .choices button:hover{border-color:var(--gold)}
+  .choices button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--gold)}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  #detail{background:#fff;border-radius:14px;padding:12px 28px 32px;margin-top:24px}
+  h2{font-family:Georgia,serif;color:var(--green);font-size:1.8rem}
+  ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:28px}
+  li{background:var(--mist);border-left:4px solid var(--gold);padding:12px 14px}
+  .book{display:inline-block;background:var(--gold);color:var(--ink);padding:14px 22px;border-radius:30px;text-decoration:none;font-weight:700}
+  li{padding:0;border:0;border-radius:10px;overflow:hidden}
+  .photo{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:#cfdbcf;color:var(--green)}
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .text{padding:4px 14px}
+  h3{margin:8px 0;font-size:1.05rem}
+  .choices button, .book { transition: transform .2s, box-shadow .2s; }
+  .choices button:hover, .book:hover { transform: translateY(-6px); box-shadow: 0 10px 22px #0004; }
 </style>
 </head>
 <body>
+<header>
+  <div class="wrap">
+    <a href="index.html">Back to home</a>
+    <h1>Choose your circuit</h1>
+    <p>Pick a region to see its highlights, then ask us for a quote.</p>
+  </div>
+</header>
 <main>
-  <a href="index.html">Back to home</a>
-  <h1>Choose your circuit</h1>
-  <p>Pick a region to see its highlights, then ask us for a quote.</p>
   <div class="choices" id="choices"></div>
   <section id="detail" aria-live="polite"></section>
 </main>
@@ -45,6 +65,43 @@ const circuits = {
     ["Kakamega Forest", "Kisumu", "Ruma National Park"]]
 };
 
+// One short description per destination
+const info = {
+  "Nairobi National Park": "Wildlife with the city skyline behind it.",
+  "Giraffe Centre": "Meet and feed endangered Rothschild’s giraffes.",
+  "Sheldrick elephant orphanage": "See rescued baby elephants at feeding time.",
+  "City tour": "Markets, landmarks and local food in the capital.",
+  "Lake Nakuru": "A park known for rhinos and birdlife.",
+  "Lake Naivasha": "Boat rides among hippos and water birds.",
+  "Hell’s Gate": "Walk or cycle between towering cliffs.",
+  "Lake Bogoria": "Hot springs, geysers and flamingos.",
+  "Maasai Mara": "Big cats and the seasonal wildebeest migration.",
+  "Amboseli": "Elephant herds with views of Kilimanjaro.",
+  "Tsavo East and West": "Vast parks famous for red-dusted elephants.",
+  "Diani": "White sand and warm water on the south coast.",
+  "Mombasa": "Fort Jesus and the lanes of Old Town.",
+  "Watamu": "Coral reefs, snorkelling and sea turtles.",
+  "Lamu": "A historic Swahili town with dhow trips.",
+  "Mount Kenya": "Forest and alpine hikes on Africa’s second-highest mountain.",
+  "Aberdares": "Misty forests, waterfalls and wildlife.",
+  "Ol Pejeta": "A conservancy known for rhino protection.",
+  "Samburu": "Dry-country wildlife along the Ewaso Ng’iro river.",
+  "Marsabit": "A forested mountain rising from the desert.",
+  "Lake Turkana": "The vast Jade Sea and its communities.",
+  "Kakamega Forest": "Rainforest walks with birds and monkeys.",
+  "Kisumu": "Lake Victoria sunsets and fresh fish.",
+  "Ruma National Park": "Home of the rare roan antelope."
+};
+
+// Photo file name, e.g. "Hell’s Gate" becomes images/hells-gate.jpg
+const slug = p => p.toLowerCase().replace(/’/g, "").replace(/[^a-z0-9]+/g, "-");
+
+function card(p) {
+  return `<li><div class="photo"><span>Photo coming soon</span>
+    <img src="images/${slug(p)}.jpg" alt="${p}" onerror="this.remove()"></div>
+    <div class="text"><h3>${p}</h3><p>${info[p] || ""}</p></div></li>`;
+}
+
 const choices = document.getElementById("choices");
 const detail = document.getElementById("detail");
 
@@ -52,7 +109,7 @@ function show(key) {
   const [name, about, places] = circuits[key];
   const message = encodeURIComponent(`Hello, I’m interested in the ${name} circuit.`);
   detail.innerHTML = `<h2>${name}</h2><p>${about}</p>
-    <ul>${places.map(p => `<li>${p}</li>`).join("")}</ul>
+    <ul>${places.map(card).join("")}</ul>
     <a class="book" href="https://wa.me/${PHONE}?text=${message}">Ask about this circuit on WhatsApp</a>`;
   choices.querySelectorAll("button").forEach(b =>
     b.setAttribute("aria-pressed", b.dataset.key === key));
