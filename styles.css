@@ -380,3 +380,10 @@ textarea { resize: vertical; }
   background: rgba(255, 255, 255, 0.92) !important;
   border-radius: 14px;
 }
+
+/* Sunset footer */
+.site-footer {
+  background: linear-gradient(rgba(20,10,5,.45), rgba(20,10,5,.75)), url("images/footer.jpg") center bottom / cover no-repeat !important;
+  color: #fff;
+}
+.site-footer h2, .site-footer p, .site-footer a, .site-footer small { color: #fff; }
