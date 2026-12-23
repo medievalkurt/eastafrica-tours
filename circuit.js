@@ -1,61 +1,3 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Choose your circuit | Retro Tours</title>
-<style>
-  :root{--green:#173f2c;--gold:#d99a2b;--ink:#1d2a22;--mist:#f3f6f2}
-  body{margin:0;font-family:system-ui,sans-serif;background:var(--mist);color:var(--ink);line-height:1.6}
-  header{background:linear-gradient(rgba(10,30,20,.55),rgba(10,30,20,.7)),url("images/savannah.jpg") center/cover,var(--green);color:#fff;padding:20px 18px 90px}
-  .wrap,main{max-width:900px;margin:auto}
-  header a{color:#fff}
-  h1{font-family:Georgia,serif;font-size:clamp(2rem,6vw,3.5rem);line-height:1.15;margin:48px 0 8px}
-  main{position:relative;margin-top:-50px;padding:0 18px 60px}
-  .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-  .choices button{font:inherit;font-weight:600;text-align:left;padding:22px 16px;border:0;border-bottom:5px solid transparent;border-radius:10px;background:#fff;color:var(--green);box-shadow:0 4px 14px #0002;cursor:pointer}
-  .choices button:hover{border-color:var(--gold)}
-  .choices button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--gold)}
-  button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-  #detail{background:#fff;border-radius:14px;padding:12px 28px 32px;margin-top:24px}
-  h2{font-family:Georgia,serif;color:var(--green);font-size:1.8rem}
-  ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:28px}
-  li{background:var(--mist);border-left:4px solid var(--gold);padding:12px 14px}
-  .book{display:inline-block;background:var(--gold);color:var(--ink);padding:14px 22px;border-radius:30px;text-decoration:none;font-weight:700}
-  li{padding:0;border:0;border-radius:10px;overflow:hidden}
-  .photo{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:#cfdbcf;color:var(--green)}
-  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .text{padding:4px 14px}
-  h3{margin:8px 0;font-size:1.05rem}
-  body{background:linear-gradient(#0a1e1488,#0a1e14aa),url("images/savannah.jpg") center/cover fixed,var(--green)}
-  body,body *{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif}
-  header{background:transparent}
-  .choices button,#detail{background:#ffffff26;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #ffffff66;color:#fff}
-  .choices button{transition:transform .2s,box-shadow .2s}
-  .choices button[aria-pressed="true"]{background:#d99a2bbb;color:#1d2a22}
-  .choices button:hover,.book:hover{transform:translateY(-6px);box-shadow:0 10px 22px #0004}
-  .book{transition:transform .2s}
-  #detail h2{color:#fff}
-  #detail li{background:#fff;color:#1d2a22}
-  iframe{width:100%;height:360px;border:0;border-radius:12px;margin-bottom:20px}
-  .text button{font:inherit;padding:8px 14px;border:0;border-radius:20px;background:var(--green);color:#fff;cursor:pointer}
-  .text a{display:block;margin:8px 0 12px}
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-<header>
-  <div class="wrap">
-    <a href="index.html">Back to home</a>
-    <h1>Choose your circuit</h1>
-    <p>Pick a region to see its highlights, then ask us for a quote.</p>
-  </div>
-</header>
-<main>
-  <div class="choices" id="choices"></div>
-  <section id="detail" aria-live="polite"></section>
-</main>
-<script>
 // Change this to your business number (no + or spaces)
 const PHONE = "254700000000";
 
@@ -125,13 +67,12 @@ function showPlace(p) {
   map.src = `https://www.google.com/maps?q=${query(p)}&output=embed`;
 }
 
-const choices = document.getElementById("choices");
 const detail = document.getElementById("detail");
 
 function show(key) {
   const [name, about, places] = circuits[key];
   const message = encodeURIComponent(`Hello, I’m interested in the ${name} circuit.`);
-  detail.innerHTML = `<h2>${name}</h2><p>${about}</p>
+  detail.innerHTML = `<p>${about}</p>
     <ul>${places.map(card).join("")}</ul>
     <iframe loading="lazy"></iframe>
     <a class="book" href="https://wa.me/${PHONE}?text=${message}">Ask about this circuit on WhatsApp</a>`;
@@ -140,22 +81,6 @@ function show(key) {
     showPlace(b.dataset.place);
     detail.querySelector("iframe").scrollIntoView({ behavior: "smooth", block: "center" });
   });
-  choices.querySelectorAll("button").forEach(b =>
-    b.setAttribute("aria-pressed", b.dataset.key === key));
-  history.replaceState(null, "", "#" + key);
 }
 
-for (const key in circuits) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.dataset.key = key;
-  button.textContent = circuits[key][0];
-  button.onclick = () => show(key);
-  choices.appendChild(button);
-}
-
-const start = location.hash.slice(1);
-show(Object.hasOwn(circuits, start) ? start : "southern");
-</script>
-</body>
-</html>
+show(document.body.dataset.circuit);
