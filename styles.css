@@ -387,3 +387,10 @@ textarea { resize: vertical; }
   color: #fff;
 }
 .site-footer h2, .site-footer p, .site-footer a, .site-footer small { color: #fff; }
+
+/* Edge-to-edge circuit cards */
+#circuits { width: 100%; max-width: none; margin: 0; padding: 0; }
+#circuits h2 { text-align: center; }
+#circuits .circuit-grid { display: flex; flex-wrap: wrap; gap: 0; }
+#circuits .circuit-grid a { flex: 1 1 280px; min-height: 320px; border-radius: 0; box-sizing: border-box; }
+#circuits .circuit-grid a:hover { transform: none; filter: brightness(1.2); }
