@@ -64,8 +64,6 @@
           <figure><span>Photo coming soon</span><img src="images/hells-gate.jpg" alt="Hell’s Gate" onerror="this.remove()"><figcaption>Hell’s Gate</figcaption></figure>
           <figure><span>Photo coming soon</span><img src="images/ruma-national-park.jpg" alt="Ruma National Park" onerror="this.remove()"><figcaption>Ruma National Park</figcaption></figure>
         </div>
-        <button type="button" class="prev" aria-label="Previous park">‹</button>
-        <button type="button" class="next" aria-label="Next park">›</button>
       </div>
       <div class="park-text">
         <h2>Our national parks</h2>
@@ -80,11 +78,7 @@
             const next = (Math.round(track.scrollLeft / track.clientWidth) + step + count) % count;
             track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
           };
-          document.querySelector("#map-glimpse .prev").onclick = () => move(-1);
-          document.querySelector("#map-glimpse .next").onclick = () => move(1);
-          const box = document.querySelector("#map-glimpse .parks");
-          const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-          if (!still) setInterval(() => { if (!box.matches(":hover, :focus-within")) move(1); }, 4000);
+          setInterval(() => move(1), 4000);
         })();
       </script>
     </section>
