@@ -1,5 +1,9 @@
 const PHONE = "254700000000";
 const places = {
+ "Nairobi National Museum": ["nairobi", "Exhibits on Kenya’s history, culture, nature and art, with gardens to explore."],
+ "Nairobi Railway Museum": ["nairobi", "Old steam engines and the story of the Kenya–Uganda railway."],
+ "Nairobi Arboretum": ["nairobi", "Shaded nature walks and birdwatching close to the city centre."],
+ "Karen Blixen Museum": ["nairobi", "The former home of the author of Out of Africa."],
  "Nairobi National Park": [
   "nairobi",
   "A wildlife park on the edge of the city, where you can see giraffes, zebras, rhinos and lions with skyscrapers behind them."

@@ -1,10 +1,9 @@
 // Change this to your business number (no + or spaces)
 const PHONE = "254700000000";
 
-// Edit names, places and descriptions to match the trips you sell
 const circuits = {
   nairobi: ["Nairobi", "City sights and wildlife on the capital’s doorstep.",
-    ["Nairobi National Park", "Giraffe Centre", "Sheldrick elephant orphanage", "City tour"]],
+    ["Nairobi National Park", "Nairobi National Museum", "Nairobi Railway Museum", "Nairobi Arboretum", "Giraffe Centre", "Sheldrick elephant orphanage", "Karen Blixen Museum", "City tour"]],
   rift: ["Rift Valley", "Lakes, escarpments and birdlife.",
     ["Lake Nakuru", "Lake Naivasha", "Hell’s Gate", "Lake Bogoria"]],
   southern: ["Southern safari", "Classic big-game country.",
@@ -21,6 +20,11 @@ const circuits = {
 
 // One short description per destination
 const info = {
+  "Nairobi National Museum": "Exhibits on Kenya’s history, culture, nature and art, with gardens to explore.",
+  "Nairobi Railway Museum": "Old steam engines and the story of the Kenya–Uganda railway.",
+  "Nairobi Arboretum": "Shaded nature walks and birdwatching close to the city centre.",
+  "Karen Blixen Museum": "The former home of the author of Out of Africa.",
+
   "Nairobi National Park": "Wildlife with the city skyline behind it.",
   "Giraffe Centre": "Meet and feed endangered Rothschild’s giraffes.",
   "Sheldrick elephant orphanage": "See rescued baby elephants at feeding time.",
@@ -47,40 +51,40 @@ const info = {
   "Ruma National Park": "Home of the rare roan antelope."
 };
 
-// Photo file name, e.g. "Hell’s Gate" becomes images/hells-gate.jpg
+const intro = {
+  nairobi: "Nairobi is Kenya’s capital and the starting point for many journeys. Wildlife, museums, gardens and markets sit within easy reach of each other, with a national park on the edge of the city.",
+  rift: "The Rift Valley circuit follows a string of lakes beneath steep escarpments. Come for birdlife, boat rides, hot springs and walks among cliffs and volcanic scenery.",
+  southern: "This is classic safari country. Open plains and vast parks offer game drives in search of big cats and elephants, with Kilimanjaro as a backdrop in Amboseli.",
+  coast: "Kenya’s coast pairs white beaches and coral reefs with centuries of Swahili history. Swim, snorkel, sail on a dhow and wander old stone towns.",
+  central: "The central highlands offer cool air, forests and mountain views. Hike on Mount Kenya, explore the Aberdares and visit conservation work at Ol Pejeta.",
+  northern: "The northern frontier is remote and dramatic, with dry plains, desert mountains and the waters of Lake Turkana. It suits travellers who want to go further.",
+  western: "Western Kenya is green and less crowded. Walk in Kakamega’s rainforest, watch the sun set over Lake Victoria and look for rare antelope in Ruma."
+};
+
 const slug = p => p.toLowerCase().replace(/’/g, "").replace(/[^a-z0-9]+/g, "-");
+const key = document.body.dataset.circuit;
+const [name, , attractions] = circuits[key];
+const title = `${name} Circuit`;
+const cover = `images/circuit-${key}.jpg`;
+const photo = (file, alt) => `<div class="photo"><span>Photo coming soon</span><img src="${file}" alt="${alt}" onerror="this.remove()"></div>`;
+const mapLink = p => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p === "City tour" ? "Nairobi city centre" : p) + ", Kenya")}`;
 
-function card(p) {
-  return `<li><div class="photo"><span>Photo coming soon</span>
-    <img src="images/${slug(p)}.jpg" alt="${p}" onerror="this.remove()"></div>
-    <div class="text"><h3>${p}</h3><p>${info[p] || ""}</p><a href="destination.html?place=${slug(p)}">View details and photos</a>
-    <button type="button" data-place="${p}">Show on map</button>
-    <a href="https://www.google.com/maps/search/?api=1&query=${query(p)}" target="_blank" rel="noopener">Open in Google Maps</a></div></li>`;
-}
+document.body.innerHTML = `
+<header class="banner" style="background-image: linear-gradient(#0b2a1fbb, #0b2a1fbb), url(${cover}), url(images/savannah.jpg)">
+  <h1>${title}</h1>
+  <nav aria-label="Breadcrumb"><a href="index.html">Home</a> • <a href="index.html#circuits">Circuits</a> • <span>${title}</span></nav>
+</header>
+<main>
+  <section class="intro">
+    <div><h2>The ${title}</h2><p>${intro[key]}</p></div>
+    ${photo(cover, title)}
+  </section>
+  <h2 class="centre">Attractions within the ${title}</h2>
+  ${attractions.map(p => `<article>
+    ${photo(`images/${slug(p)}.jpg`, p)}
+    <div class="about"><a class="place" href="${mapLink(p)}" target="_blank" rel="noopener">📍 ${p}, Kenya</a><h3>${p}</h3><p>${info[p] || ""}</p></div>
+    <div class="action"><a class="gold" href="destination.html?place=${slug(p)}">View details</a></div>
+  </article>`).join("")}
+  <p class="centre"><a class="gold" href="https://wa.me/${PHONE}?text=${encodeURIComponent(`Hello, I’m interested in the ${title}.`)}">Ask about this circuit on WhatsApp</a></p>
+</main>`;
 
-// Text that Google Maps searches for
-const query = p => encodeURIComponent((p === "City tour" ? "Nairobi city centre" : p) + ", Kenya");
-
-function showPlace(p) {
-  const map = detail.querySelector("iframe");
-  map.title = "Map of " + p;
-  map.src = `https://www.google.com/maps?q=${query(p)}&output=embed`;
-}
-
-const detail = document.getElementById("detail");
-
-function show(key) {
-  const [name, about, places] = circuits[key];
-  const message = encodeURIComponent(`Hello, I’m interested in the ${name} circuit.`);
-  detail.innerHTML = `<p>${about}</p>
-    <ul>${places.map(card).join("")}</ul>
-    <iframe loading="lazy"></iframe>
-    <a class="book" href="https://wa.me/${PHONE}?text=${message}">Ask about this circuit on WhatsApp</a>`;
-  showPlace(places[0]);
-  detail.querySelectorAll("[data-place]").forEach(b => b.onclick = () => {
-    showPlace(b.dataset.place);
-    detail.querySelector("iframe").scrollIntoView({ behavior: "smooth", block: "center" });
-  });
-}
-
-show(document.body.dataset.circuit);

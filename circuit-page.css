@@ -1,0 +1,19 @@
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;color:#222;background:#fff;line-height:1.6}
+.banner{background-size:cover;background-position:center;color:#fff;padding:70px 5vw 36px}
+.banner h1{margin:0 0 12px;font-size:clamp(2rem,4vw,2.8rem)}
+.banner a{color:#fff;text-decoration:none;font-weight:600}
+main{max-width:1160px;margin:auto;padding:60px 20px}
+.intro{display:grid;grid-template-columns:2fr 3fr;gap:44px;align-items:center;margin-bottom:80px}
+.intro p{color:#666;font-size:1.1rem;line-height:2}
+.intro .photo{min-height:440px;border-radius:14px}
+.centre{text-align:center;margin:40px 0}
+article{display:grid;grid-template-columns:1fr 1.3fr auto;border:1px solid #ddd;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #0000000d;margin-bottom:48px}
+.photo{position:relative;display:grid;place-items:center;min-height:200px;overflow:hidden;background:#cfdbcf;color:#173f2c}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about{padding:24px 30px}
+.about h3{margin:6px 0}
+.about p{margin:0}
+.place{color:#666;font-size:.9rem;text-decoration:none}
+.action{display:flex;align-items:center;padding:0 30px;border-left:1px solid #ddd;margin:30px 0}
+.gold{display:inline-block;background:#bf9000;color:#fff;padding:12px 56px;border-radius:30px;text-decoration:none;font-weight:600;text-align:center}
+@media(max-width:800px){.intro,article{grid-template-columns:1fr}.intro .photo{min-height:260px}.action{border:0;margin:0 0 24px;padding:0 30px}}
