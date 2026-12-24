@@ -415,3 +415,7 @@ textarea { resize: vertical; }
 #circuits .circuit-grid a:focus-visible,
 #circuits .circuit-grid a:active { flex: none; height: 70vh; min-height: 360px; transform: none; filter: none; transition: none; }
 #circuits .circuit-grid span { font-size: 2.2rem; padding: 14px 28px; }
+
+/* Match tabs to the Explore Kenya circuits */
+.tabs [role=tab] { border-radius: 12px; padding: 12px 22px; font-size: 1rem; font-weight: 700; }
+.tabs [role=tab][aria-selected=true] { background: #173f2c; color: #fff; }
