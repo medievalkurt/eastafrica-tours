@@ -1,5 +1,5 @@
 // Change this to your business number (no + or spaces)
-const PHONE = "254700000000";
+const PHONE = "254792554088";
 
 const circuits = {
   nairobi: ["Nairobi", "City sights and wildlife on the capital’s doorstep.",

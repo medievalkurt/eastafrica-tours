@@ -1,4 +1,4 @@
-const PHONE = "254700000000";
+const PHONE = "254792554088";
 const places = {
  "Nairobi National Museum": ["nairobi", "Exhibits on Kenya’s history, culture, nature and art, with gardens to explore."],
  "Nairobi Railway Museum": ["nairobi", "Old steam engines and the story of the Kenya–Uganda railway."],
