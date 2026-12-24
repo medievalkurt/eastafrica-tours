@@ -434,3 +434,4 @@ textarea { resize: vertical; }
 /* Tab colour and spacing */
 .tabs { margin-top: 32px; }
 .tabs [role=tab][aria-selected=true] { background: #173f2c; }
+body { overflow-x: clip; }

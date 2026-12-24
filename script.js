@@ -256,3 +256,4 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+const heroTitle = document.getElementById("hero-title"); if (heroTitle) new IntersectionObserver(([entry], watcher) => { if (entry.isIntersecting) watcher.disconnect(); if (entry.isIntersecting) heroTitle.animate([{ transform: "translateX(-100vw)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 3500, easing: "ease-out" }); }).observe(heroTitle);
