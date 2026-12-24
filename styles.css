@@ -419,3 +419,17 @@ textarea { resize: vertical; }
 /* Match tabs to the Explore Kenya circuits */
 .tabs [role=tab] { border-radius: 12px; padding: 12px 22px; font-size: 1rem; font-weight: 700; }
 .tabs [role=tab][aria-selected=true] { background: #173f2c; color: #fff; }
+
+/* Trending tours as a frosted glass list */
+#trending-grid { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px;
+  background: url("images/savannah.jpg") center / cover; }
+#trending-grid .tour-card { display: grid; grid-template-columns: 260px 1fr; border: 1px solid #173f2c; border-radius: 16px;
+  background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+#trending-grid .tour-card:hover { transform: none; }
+#trending-grid .mini-slider { height: 100%; min-height: 230px; }
+#trending-grid .tour-summary { min-height: 0; }
+#trending-grid .tour-card-body p, #trending-grid .tour-price span, #trending-grid .tour-price small { color: #1d2a22; }
+@media (max-width: 650px) {
+  #trending-grid .tour-card { grid-template-columns: 1fr; }
+  #trending-grid .mini-slider { min-height: 200px; }
+}
