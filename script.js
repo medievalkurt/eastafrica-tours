@@ -256,4 +256,4 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
-const heroTitle = document.getElementById("hero-title"); if (heroTitle) new IntersectionObserver(([entry], watcher) => { if (entry.isIntersecting) watcher.disconnect(); if (entry.isIntersecting) heroTitle.animate([{ transform: "translateX(-100vw)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 3500, easing: "ease-out" }); }).observe(heroTitle);
+const heroTitle = document.getElementById("hero-title"); if (heroTitle) { heroTitle.style.transform = "translateX(-100vw)"; heroTitle.getBoundingClientRect(); heroTitle.style.transition = "transform 3.5s ease-out"; const panTitle = () => { heroTitle.style.transform = window.scrollY > 100 ? "translateX(-100vw)" : "none"; }; panTitle(); window.addEventListener("scroll", panTitle, { passive: true }); }
