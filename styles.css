@@ -430,3 +430,7 @@ textarea { resize: vertical; }
   #trending-grid .tour-card { grid-template-columns: 1fr; }
   #trending-grid .mini-slider { min-height: 200px; }
 }
+
+/* Tab colour and spacing */
+.tabs { margin-top: 32px; }
+.tabs [role=tab][aria-selected=true] { background: #173f2c; }
