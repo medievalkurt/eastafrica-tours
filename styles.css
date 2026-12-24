@@ -435,3 +435,7 @@ textarea { resize: vertical; }
 .tabs { margin-top: 32px; }
 .tabs [role=tab][aria-selected=true] { background: #173f2c; }
 body { overflow-x: clip; }
+
+/* Three-line menu icon */
+.menu-toggle { font-size: 0; }
+.menu-toggle::before { content: "\2630"; font-size: 1.5rem; }
