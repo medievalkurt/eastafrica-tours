@@ -41,16 +41,52 @@
     <section class="map-glimpse wrap" id="map-glimpse">
       <style>
         .map-glimpse { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); margin-top:40px; margin-bottom:40px; border-radius:20px; overflow:hidden; background:#173f2c; color:#fff; }
-        .map-glimpse iframe { width:100%; height:100%; min-height:360px; border:0; }
-        .map-glimpse div { padding:40px; align-self:center; }
-        .map-glimpse h2, .map-glimpse p { color:#fff; }
+        .map-glimpse > div { min-width:0; }
+        .parks { position:relative; min-height:360px; }
+        .track { display:flex; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+        .track figure { flex:0 0 100%; margin:0; position:relative; min-height:360px; display:grid; place-items:center; background:#2c5a43; scroll-snap-align:start; }
+        .track img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+        .track figcaption { position:absolute; left:16px; bottom:16px; padding:8px 14px; border-radius:12px; background:#0008; color:#fff; font-weight:700; }
+        .parks button { position:absolute; top:45%; width:42px; height:42px; border:0; border-radius:50%; background:#fffd; font-size:1.5rem; cursor:pointer; }
+        .parks .prev { left:12px; }
+        .parks .next { right:12px; }
+        .park-text { padding:40px; align-self:center; }
+        .park-text h2, .park-text p { color:#fff; }
       </style>
-      <iframe title="Map of Kenya" loading="lazy" src="https://www.google.com/maps?q=Kenya&z=5&output=embed"></iframe>
-      <div>
-        <h2>Map of Kenya</h2>
-        <p>Explore mountains, lakes, the Great Rift Valley, forests, deserts and the coast.</p>
+      <div class="parks" role="group" aria-label="National park photos">
+        <div class="track">
+          <figure><span>Photo coming soon</span><img src="images/maasai-mara.jpg" alt="Maasai Mara" onerror="this.remove()"><figcaption>Maasai Mara</figcaption></figure>
+          <figure><span>Photo coming soon</span><img src="images/amboseli.jpg" alt="Amboseli" onerror="this.remove()"><figcaption>Amboseli</figcaption></figure>
+          <figure><span>Photo coming soon</span><img src="images/tsavo-east-and-west.jpg" alt="Tsavo East and West" onerror="this.remove()"><figcaption>Tsavo East and West</figcaption></figure>
+          <figure><span>Photo coming soon</span><img src="images/nairobi-national-park.jpg" alt="Nairobi National Park" onerror="this.remove()"><figcaption>Nairobi National Park</figcaption></figure>
+          <figure><span>Photo coming soon</span><img src="images/lake-nakuru.jpg" alt="Lake Nakuru" onerror="this.remove()"><figcaption>Lake Nakuru</figcaption></figure>
+          <figure><span>Photo coming soon</span><img src="images/aberdares.jpg" alt="Aberdares" onerror="this.remove()"><figcaption>Aberdares</figcaption></figure>
+          <figure><span>Photo coming soon</span><img src="images/hells-gate.jpg" alt="Hell’s Gate" onerror="this.remove()"><figcaption>Hell’s Gate</figcaption></figure>
+          <figure><span>Photo coming soon</span><img src="images/ruma-national-park.jpg" alt="Ruma National Park" onerror="this.remove()"><figcaption>Ruma National Park</figcaption></figure>
+        </div>
+        <button type="button" class="prev" aria-label="Previous park">‹</button>
+        <button type="button" class="next" aria-label="Next park">›</button>
+      </div>
+      <div class="park-text">
+        <h2>Our national parks</h2>
+        <p>From the open plains of the Maasai Mara to the cliffs of Hell’s Gate, find the park that suits your trip.</p>
         <a class="button button-gold" href="map.html">Explore the map</a>
       </div>
+      <script>
+        (() => {
+          const track = document.querySelector("#map-glimpse .track");
+          const move = step => {
+            const count = track.children.length;
+            const next = (Math.round(track.scrollLeft / track.clientWidth) + step + count) % count;
+            track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
+          };
+          document.querySelector("#map-glimpse .prev").onclick = () => move(-1);
+          document.querySelector("#map-glimpse .next").onclick = () => move(1);
+          const box = document.querySelector("#map-glimpse .parks");
+          const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!still) setInterval(() => { if (!box.matches(":hover, :focus-within")) move(1); }, 4000);
+        })();
+      </script>
     </section>
 
     <section class="intro-section wrap">
