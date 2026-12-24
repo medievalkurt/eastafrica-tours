@@ -256,4 +256,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
-const heroTitle = document.getElementById("hero-title"); if (heroTitle) { heroTitle.style.transform = "translateX(-100vw)"; heroTitle.getBoundingClientRect(); heroTitle.style.transition = "transform 3.5s ease-out"; const panTitle = () => { heroTitle.style.transform = window.scrollY > 100 ? "translateX(-100vw)" : "none"; }; panTitle(); window.addEventListener("scroll", panTitle, { passive: true }); }
+const heroTitle = document.getElementById("hero-title"); if (heroTitle) { heroTitle.style.transform = "translateX(-100vw)"; heroTitle.getBoundingClientRect(); heroTitle.style.transition = "transform 3.5s ease-out"; heroTitle.style.transform = `translateX(${-window.scrollY * 4}px)`; window.addEventListener("scroll", () => { heroTitle.style.transition = "transform .3s ease-out"; heroTitle.style.transform = `translateX(${-window.scrollY * 4}px)`; }, { passive: true }); }
+window.addEventListener("pageshow", () => { const t = document.getElementById("hero-title"); if (t) t.animate([{ transform: "translateX(-100vw)" }, { transform: "translateX(0)" }], { duration: 3500, delay: 500, easing: "ease-out", fill: "backwards" }); });
