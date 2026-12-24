@@ -61,6 +61,20 @@ const intro = {
   western: "Western Kenya is green and less crowded. Walk in Kakamega’s rainforest, watch the sun set over Lake Victoria and look for rare antelope in Ruma."
 };
 
+// Retro Tours Nairobi text
+const nairobiText = {
+  "Nairobi National Park": "Kenya’s first national park, opened in 1946, sits just outside the city centre. Look for rhinos, lions, giraffes and buffalo against a skyline of towers. It is fenced on the city side and has no wild elephants, and early mornings are a lovely time to go.",
+  "Nairobi National Museum": "Start here to understand the country. Galleries on Museum Hill cover Kenya’s history, nature, culture and art, and there is a snake park next door.",
+  "Nairobi Railway Museum": "Step up close to old steam engines and discover how the railway helped turn a small depot into a capital city.",
+  "Nairobi Arboretum": "Slow down under tall trees. This green corner near the city centre is made for gentle walks, birdwatching and a quiet picnic.",
+  "Giraffe Centre": "Meet endangered Rothschild’s giraffes face to face in Lang’ata, feed them from a raised platform and learn how the centre works to protect them.",
+  "Sheldrick elephant orphanage": "Watch orphaned young elephants enjoy their milk and mud while keepers share their stories. The public visit is usually 11am to noon, must be booked ahead and does not run on 25 December.",
+  "Karen Blixen Museum": "Visit the farmhouse where the author of Out of Africa once lived, with gardens looking towards the Ngong Hills.",
+  "City tour": "See the capital on its own terms: landmarks, busy streets, markets and a taste of local food with someone who knows the way."
+};
+Object.assign(info, nairobiText);
+intro.nairobi = "Most Kenyan journeys begin in Nairobi, so why rush through it? Here you can watch for rhinos with the skyline behind you in the morning, meet orphaned elephants before lunch and look a giraffe in the eye in the afternoon.</p><p>There is history and calm too: museums, old steam engines and shady forest paths. Tell us how long you have, whether it is a short layover or a full weekend, and we will shape the days around you.";
+
 const slug = p => p.toLowerCase().replace(/’/g, "").replace(/[^a-z0-9]+/g, "-");
 const key = document.body.dataset.circuit;
 const [name, , attractions] = circuits[key];

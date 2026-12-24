@@ -101,6 +101,19 @@ const places = {
   "A quiet park near Lake Victoria that protects the rare roan antelope."
  ]
 };
+// Retro Tours Nairobi text
+const nairobiText = {
+  "Nairobi National Park": "Kenya’s first national park, opened in 1946, sits just outside the city centre. Look for rhinos, lions, giraffes and buffalo against a skyline of towers. It is fenced on the city side and has no wild elephants, and early mornings are a lovely time to go.",
+  "Nairobi National Museum": "Start here to understand the country. Galleries on Museum Hill cover Kenya’s history, nature, culture and art, and there is a snake park next door.",
+  "Nairobi Railway Museum": "Step up close to old steam engines and discover how the railway helped turn a small depot into a capital city.",
+  "Nairobi Arboretum": "Slow down under tall trees. This green corner near the city centre is made for gentle walks, birdwatching and a quiet picnic.",
+  "Giraffe Centre": "Meet endangered Rothschild’s giraffes face to face in Lang’ata, feed them from a raised platform and learn how the centre works to protect them.",
+  "Sheldrick elephant orphanage": "Watch orphaned young elephants enjoy their milk and mud while keepers share their stories. The public visit is usually 11am to noon, must be booked ahead and does not run on 25 December.",
+  "Karen Blixen Museum": "Visit the farmhouse where the author of Out of Africa once lived, with gardens looking towards the Ngong Hills.",
+  "City tour": "See the capital on its own terms: landmarks, busy streets, markets and a taste of local food with someone who knows the way."
+};
+for (const n in nairobiText) places[n] = ["nairobi", nairobiText[n]];
+
 const slug = p => p.toLowerCase().replace(/’/g, "").replace(/[^a-z0-9]+/g, "-");
 const asked = new URLSearchParams(location.search).get("place");
 const name = Object.keys(places).find(p => slug(p) === asked) || "Maasai Mara";
