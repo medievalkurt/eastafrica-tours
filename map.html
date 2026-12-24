@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map of Kenya | Retro Tours</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;background:#f3f6f2;color:#1d2a22;line-height:1.5}
+  header{background:#173f2c;color:#fff;padding:18px}
+  header a{color:#fff}
+  main{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;padding:20px;max-width:1200px;margin:auto}
+  button{font:inherit;cursor:pointer;border:1px solid #173f2c;background:#fff;color:#173f2c;border-radius:20px;padding:7px 14px;margin:0 6px 8px 0}
+  button[aria-pressed="true"]{background:#173f2c;color:#fff}
+  #list button{display:block;width:100%;text-align:left;border-radius:10px}
+  iframe{width:100%;height:75vh;border:0;border-radius:16px;position:sticky;top:16px}
+  @media(max-width:700px){main{grid-template-columns:1fr}iframe{height:320px;top:0;order:-1}}
+</style>
+</head>
+<body>
+<header><a href="index.html">Back to home</a><h1>Map of Kenya</h1><p>Choose a type of landscape, then a place.</p></header>
+<main>
+  <section><div id="filters"></div><div id="list"></div></section>
+  <div><iframe id="map" title="Map of Kenya" src="https://www.google.com/maps?q=Kenya&z=6&output=embed"></iframe></div>
+</main>
+<script>
+const features = [["Mountains", "Mount Kenya", "Africa’s second-highest mountain, with forest and alpine trekking."], ["Mountains", "Mount Elgon", "An old volcano on the Uganda border, known for its caves."], ["Mountains", "Aberdare Range", "Misty highland forest, moorland and waterfalls."], ["Lakes and rivers", "Lake Victoria", "Africa’s largest lake, shared with Uganda and Tanzania."], ["Lakes and rivers", "Lake Turkana", "A vast lake in the dry north, often called the Jade Sea."], ["Lakes and rivers", "Lake Nakuru", "A Rift Valley soda lake inside a national park."], ["Lakes and rivers", "Tana River", "Kenya’s longest river, flowing to the Indian Ocean."], ["Rift Valley", "Great Rift Valley", "A huge trough running north to south through the country."], ["Rift Valley", "Mount Longonot", "A dormant volcano with a crater rim hike."], ["Rift Valley", "Hell’s Gate", "Tall cliffs and gorges you can explore on foot or by bicycle."], ["Coast", "Diani Beach", "White sand on the south coast."], ["Coast", "Watamu", "Coral reefs, creeks and turtle conservation."], ["Forests", "Kakamega Forest", "A surviving patch of rainforest rich in birds and monkeys."], ["Forests", "Arabuko Sokoke Forest", "A large coastal forest with rare birds."], ["Deserts", "Chalbi Desert", "Open salt flats and sand in northern Kenya."]];
+const list = document.getElementById("list");
+const map = document.getElementById("map");
+function makeButton(parent, html, action) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.innerHTML = html;
+  b.setAttribute("aria-pressed", "false");
+  b.onclick = () => {
+    parent.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    action();
+  };
+  parent.appendChild(b);
+  return b;
+}
+function showList(type) {
+  list.innerHTML = "";
+  features.filter(f => type === "All" || f[0] === type).forEach(([, name, about]) =>
+    makeButton(list, `<strong>${name}</strong><br>${about}`, () => {
+      map.title = "Map of " + name;
+      map.src = `https://www.google.com/maps?q=${encodeURIComponent(name + ", Kenya")}&z=9&output=embed`;
+    }));
+}
+const filters = document.getElementById("filters");
+["All", ...new Set(features.map(f => f[0]))].forEach(t => makeButton(filters, t, () => showList(t)));
+filters.firstChild.setAttribute("aria-pressed", "true");
+showList("All");
+</script>
+</body>
+</html>

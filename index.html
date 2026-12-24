@@ -21,6 +21,7 @@
       <details class="nav-group"><summary>Tours</summary><div class="dropdown-menu"><a href="tours.html">All tours</a><a href="tours.html?style=safari">Safari</a><a href="tours.html?style=beach">Beach escapes</a></div></details>
       <details class="nav-group"><summary>Experiences</summary><div class="dropdown-menu"><a href="#tab-things" data-open-tab="tab-things">Wildlife</a><a href="#tab-food" data-open-tab="tab-food">Food &amp; culture</a><a href="#tab-things" data-open-tab="tab-things">Outdoor adventure</a></div></details>
       <details class="nav-group"><summary>Deals</summary><div class="dropdown-menu"><a href="tours.html?deal=1">Seasonal offers</a><a href="#brochure">Get a brochure</a></div></details>
+      <a class="nav-link" href="map.html">Map of Kenya</a>
       <a class="nav-link" href="#tab-reviews" data-open-tab="tab-reviews">Reviews</a>
       <a class="button button-small" href="booking.html">Plan your trip</a>
     </nav>
@@ -35,6 +36,21 @@
         <a class="button button-gold" href="tours.html">See all tours <span aria-hidden="true">→</span></a>
       </div>
       <img class="hero-img" src="images/savannah.jpg" alt="Wildlife grazing on a Kenyan savannah at sunset">
+    </section>
+
+    <section class="map-glimpse wrap" id="map-glimpse">
+      <style>
+        .map-glimpse { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); margin-top:40px; margin-bottom:40px; border-radius:20px; overflow:hidden; background:#173f2c; color:#fff; }
+        .map-glimpse iframe { width:100%; height:100%; min-height:360px; border:0; }
+        .map-glimpse div { padding:40px; align-self:center; }
+        .map-glimpse h2, .map-glimpse p { color:#fff; }
+      </style>
+      <iframe title="Map of Kenya" loading="lazy" src="https://www.google.com/maps?q=Kenya&z=5&output=embed"></iframe>
+      <div>
+        <h2>Map of Kenya</h2>
+        <p>Explore mountains, lakes, the Great Rift Valley, forests, deserts and the coast.</p>
+        <a class="button button-gold" href="map.html">Explore the map</a>
+      </div>
     </section>
 
     <section class="intro-section wrap">
