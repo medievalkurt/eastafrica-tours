@@ -394,3 +394,9 @@ textarea { resize: vertical; }
 #circuits .circuit-grid { display: flex; flex-wrap: wrap; gap: 0; }
 #circuits .circuit-grid a { flex: 1 1 280px; min-height: 320px; border-radius: 0; box-sizing: border-box; }
 #circuits .circuit-grid a:hover { transform: none; filter: brightness(1.2); }
+
+/* Circuits as a seamless stacked list */
+#circuits { width: 100%; max-width: none; margin: 0; padding: 0; }
+#circuits .circuit-grid { display: flex; flex-direction: column; gap: 0; margin: 0; }
+#circuits .circuit-grid a { flex: none; width: 100%; min-height: 220px; margin: 0; border-radius: 0; box-sizing: border-box; align-items: center; justify-content: center; }
+#circuits .circuit-grid a:hover { transform: none; filter: brightness(1.2); }
