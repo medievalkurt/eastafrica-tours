@@ -170,13 +170,14 @@ h3 { line-height: 1.25; }
 .country-card strong { font-family: var(--serif); font-size: 2rem; font-weight: 500; }
 .country-card i { margin-top: 9px; font-size: .83rem; font-style: normal; font-weight: 750; }
 .signup-section { padding-block: 68px; }
-.brochure-card { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: center; padding: clamp(25px,5vw,55px); background: linear-gradient(120deg,var(--green),var(--green-dark)); color: #fff; }
+.brochure-card { display: grid; max-width: 960px; grid-template-columns: 1fr 1fr; gap: clamp(20px,3vw,30px); align-items: center; margin-inline: auto; padding: clamp(22px,4vw,40px); background: linear-gradient(120deg,var(--green),var(--green-dark)); color: #fff; }
 .brochure-card h2 { margin-bottom: 8px; }
 .brochure-card>div>p:last-child { max-width: 430px; margin-bottom: 0; color: #e1e8e1; }
 .inline-form { position: relative; display: flex; gap: 8px; align-items: start; }
 .inline-form input { min-width: 0; min-height: 48px; }
 .form-status { flex-basis: 100%; margin: 8px 0 0; color: var(--green); font-size: .82rem; }
 .brochure-card .form-status { color: #fff; }
+.brochure-card .button { min-height: 42px; padding: 9px 15px; font-size: .9rem; }
 .newsletter-row { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 43px 0 0; }
 .newsletter-row h2 { margin-bottom: 0; font-size: 1.8rem; }
 .newsletter-row .inline-form { flex: 0 1 490px; flex-wrap: wrap; }
