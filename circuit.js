@@ -79,7 +79,7 @@ const slug = p => p.toLowerCase().replace(/’/g, "").replace(/[^a-z0-9]+/g, "-"
 const key = document.body.dataset.circuit;
 const [name, , attractions] = circuits[key];
 const title = `${name} Circuit`;
-const cover = key === "southern" ? "images/circuit-southern.png" : `images/circuit-${key}.jpg`;
+const cover = `images/circuit-${key}.jpg`;
 const photo = (file, alt) => `<div class="photo"><span>Photo coming soon</span><img src="${file}" alt="${alt}" onerror="this.remove()"></div>`;
 const mapLink = p => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p === "City tour" ? "Nairobi city centre" : p) + ", Kenya")}`;
 
