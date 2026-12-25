@@ -84,7 +84,7 @@ const photo = (file, alt) => `<div class="photo"><span>Photo coming soon</span><
 const mapLink = p => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p === "City tour" ? "Nairobi city centre" : p) + ", Kenya")}`;
 
 document.body.innerHTML = `
-<header class="banner" style="background-image: linear-gradient(#0b2a1fbb, #0b2a1fbb), url(${cover}), url(images/savannah.jpg)">
+<header class="banner" style="background-image: linear-gradient(#213638bb, #213638bb), url(${cover}), url(images/savannah.jpg)">
   <h1>${title}</h1>
   <nav aria-label="Breadcrumb"><a href="index.html">Home</a> • <a href="index.html#circuits">Circuits</a> • <span>${title}</span></nav>
 </header>
