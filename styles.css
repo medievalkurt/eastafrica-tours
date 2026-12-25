@@ -446,3 +446,12 @@ body { overflow-x: clip; }
 
 #circuits a[href="circuit-nairobi.html"] { background-position: center 25% !important; }
 #circuits a[href="circuit-nairobi.html"] span { color: rgba(255,255,255,.9); text-shadow: 0 3px 18px rgba(0,0,0,.75); }
+
+/* Tab colour and spacing */
+.tabs { margin-top: 32px; }
+.tabs [role=tab][aria-selected=true] { background: #173f2c; }
+body { overflow-x: clip; }
+
+/* Tab colour and spacing */
+.tabs { margin-top: 32px; }
+.tabs [role=tab][aria-selected=true] { background: #173f2c; }
