@@ -455,3 +455,19 @@ body { overflow-x: clip; }
 /* Tab colour and spacing */
 .tabs { margin-top: 32px; }
 .tabs [role=tab][aria-selected=true] { background: #173f2c; }
+
+/* Button refresh */
+.button { border-width: 2px; letter-spacing: .01em; box-shadow: 0 4px 0 #0d2e22; transition: transform .15s, box-shadow .15s, background-color .15s; }
+.button:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #0d2e22; }
+.button:active { transform: translateY(3px); box-shadow: 0 1px 0 #0d2e22; }
+.button-gold { box-shadow: 0 4px 0 #8f6a1f; }
+.button-gold:hover { box-shadow: 0 6px 0 #8f6a1f; }
+.button-gold:active { box-shadow: 0 1px 0 #8f6a1f; }
+.button-outline, .button-quiet { box-shadow: 0 4px 0 #cfd6cc; }
+.button-outline:hover, .button-quiet:hover { box-shadow: 0 6px 0 #cfd6cc; }
+.button-outline:active, .button-quiet:active { box-shadow: 0 1px 0 #cfd6cc; }
+.button:disabled, .button:disabled:hover { box-shadow: none; transform: none; }
+.tabs [role=tab] { border-radius: 999px; transition: background-color .15s, color .15s; }
+.tabs [role=tab]:not([aria-selected=true]):hover { background: #e9eee6; color: #173f2c; }
+.slide-control:hover { background: #d7a648; }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } .button:hover, .button:active { transform: none; } }
