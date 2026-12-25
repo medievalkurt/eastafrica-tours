@@ -1,17 +1,17 @@
 /* Retro Tours: image-free destination placeholders keep the demo light and fast. */
 :root {
   color-scheme: light;
-  --green: #164a39;
-  --green-dark: #10392c;
-  --gold: #d7a648;
-  --gold-light: #f0d99b;
-  --ink: #1d2723;
-  --muted: #656c67;
-  --line: #e3e5df;
+  --green: #576426;
+  --green-dark: #3f4820;
+  --gold: #c99a38;
+  --gold-light: #fffdd5;
+  --ink: #624237;
+  --muted: #76665f;
+  --line: #ded8cb;
   --paper: #fff;
-  --cream: #f5f5f0;
-  --soft-green: #eaf1ed;
-  --shadow: 0 16px 48px #13241c18;
+  --cream: #fbf5ee;
+  --soft-green: #edf0df;
+  --shadow: 0 16px 48px #62423718;
   --serif: Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -64,7 +64,7 @@ h3 { line-height: 1.25; }
 .button-outline:hover { background: var(--soft-green); color: var(--green-dark); }
 .button-quiet { background: white; color: var(--green); }
 
-.hero { position: relative; isolation: isolate; display: flex; min-height: min(670px, 78vh); align-items: center; overflow: hidden; color: #fff; background: linear-gradient(100deg, #17392ce8 0%, #274a36a8 50%, #423e2680 100%), linear-gradient(135deg, #829052, #d0a252 50%, #49543c); }
+.hero { position: relative; isolation: isolate; display: flex; min-height: min(670px, 78vh); align-items: center; overflow: hidden; color: #fff; background: linear-gradient(100deg, #576426e8 0%, #624237a8 50%, #c99a3866 100%), linear-gradient(135deg, #576426, #c99a38 50%, #624237); }
 .hero-shade { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 75% 40%, #ecc87133, transparent 34%), linear-gradient(0deg, #141c15a8, transparent 55%); }
 .hero-content { padding-block: 90px; }
 .hero h1 { margin-bottom: 16px; font-size: clamp(3.8rem, 10vw, 8rem); }
@@ -170,7 +170,7 @@ h3 { line-height: 1.25; }
 .country-card strong { font-family: var(--serif); font-size: 2rem; font-weight: 500; }
 .country-card i { margin-top: 9px; font-size: .83rem; font-style: normal; font-weight: 750; }
 .signup-section { padding-block: 68px; }
-.brochure-card { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: center; padding: clamp(25px,5vw,55px); background: linear-gradient(120deg,#164a39,#263e30); color: #fff; }
+.brochure-card { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: center; padding: clamp(25px,5vw,55px); background: linear-gradient(120deg,var(--green),var(--green-dark)); color: #fff; }
 .brochure-card h2 { margin-bottom: 8px; }
 .brochure-card>div>p:last-child { max-width: 430px; margin-bottom: 0; color: #e1e8e1; }
 .inline-form { position: relative; display: flex; gap: 8px; align-items: start; }
@@ -181,7 +181,7 @@ h3 { line-height: 1.25; }
 .newsletter-row h2 { margin-bottom: 0; font-size: 1.8rem; }
 .newsletter-row .inline-form { flex: 0 1 490px; flex-wrap: wrap; }
 .newsletter-row .inline-form input { flex: 1; }
-.site-footer { background: #17241e; color: #f2f2eb; }
+.site-footer { background: #624237; color: #fbf5ee; }
 .footer-main { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-block: 42px; }
 .brand-footer { color: #fff; }
 .footer-main>div:first-child>p { margin: 13px 0 0; color: #c6d0c8; font-size: .87rem; }
@@ -420,7 +420,7 @@ textarea { resize: vertical; }
 
 /* Tab colour and spacing */
 .tabs { margin-top: 32px; }
-.tabs [role=tab][aria-selected=true] { background: #173f2c; }
+.tabs [role=tab][aria-selected=true] { background: var(--green); }
 body { overflow-x: clip; }
 
 /* Three-line menu icon */
@@ -440,7 +440,7 @@ body { overflow-x: clip; }
 #trending-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; align-items: stretch; }
 #trending-grid .tour-card { display: flex; flex-direction: column; border: 0; border-radius: 5px; background: #fff; box-shadow: 0 12px 40px #0002; }
 #trending-grid .tour-card:hover { transform: none; }
-#trending-grid .mini-slider { flex: none; height: 270px; background: #2c5a43; }
+#trending-grid .mini-slider { flex: none; height: 270px; background: var(--green); }
 #trending-grid .tour-card-body { flex: 1; display: flex; flex-direction: column; padding: 24px 28px 30px; }
 #trending-grid .tour-summary { flex: 1; min-height: 0; }
 
@@ -449,25 +449,25 @@ body { overflow-x: clip; }
 
 /* Tab colour and spacing */
 .tabs { margin-top: 32px; }
-.tabs [role=tab][aria-selected=true] { background: #173f2c; }
+.tabs [role=tab][aria-selected=true] { background: var(--green); }
 body { overflow-x: clip; }
 
 /* Tab colour and spacing */
 .tabs { margin-top: 32px; }
-.tabs [role=tab][aria-selected=true] { background: #173f2c; }
+.tabs [role=tab][aria-selected=true] { background: var(--green); }
 
 /* Button refresh */
-.button { border-width: 2px; letter-spacing: .01em; box-shadow: 0 4px 0 #0d2e22; transition: transform .15s, box-shadow .15s, background-color .15s; }
-.button:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #0d2e22; }
-.button:active { transform: translateY(3px); box-shadow: 0 1px 0 #0d2e22; }
-.button-gold { box-shadow: 0 4px 0 #8f6a1f; }
-.button-gold:hover { box-shadow: 0 6px 0 #8f6a1f; }
-.button-gold:active { box-shadow: 0 1px 0 #8f6a1f; }
+.button { border-width: 2px; letter-spacing: .01em; box-shadow: 0 4px 0 var(--green-dark); transition: transform .15s, box-shadow .15s, background-color .15s; }
+.button:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--green-dark); }
+.button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-dark); }
+.button-gold { box-shadow: 0 4px 0 #8f681f; }
+.button-gold:hover { box-shadow: 0 6px 0 #8f681f; }
+.button-gold:active { box-shadow: 0 1px 0 #8f681f; }
 .button-outline, .button-quiet { box-shadow: 0 4px 0 #cfd6cc; }
 .button-outline:hover, .button-quiet:hover { box-shadow: 0 6px 0 #cfd6cc; }
 .button-outline:active, .button-quiet:active { box-shadow: 0 1px 0 #cfd6cc; }
 .button:disabled, .button:disabled:hover { box-shadow: none; transform: none; }
 .tabs [role=tab] { border-radius: 999px; transition: background-color .15s, color .15s; }
-.tabs [role=tab]:not([aria-selected=true]):hover { background: #e9eee6; color: #173f2c; }
-.slide-control:hover { background: #d7a648; }
+.tabs [role=tab]:not([aria-selected=true]):hover { background: #edf0df; color: var(--green); }
+.slide-control:hover { background: var(--gold); }
 @media (prefers-reduced-motion: reduce) { .button { transition: none; } .button:hover, .button:active { transform: none; } }
