@@ -260,25 +260,6 @@ const heroTitle = document.getElementById("hero-title"); if (heroTitle) { heroTi
 window.addEventListener("pageshow", () => { const t = document.getElementById("hero-title"); if (t) t.animate([{ transform: "translateX(-100vw)" }, { transform: "translateX(0)" }], { duration: 3500, delay: 500, easing: "ease-out", fill: "backwards" }); });
 const regionTitle = document.querySelector(".intro-section h2"); if (regionTitle) { regionTitle.innerHTML = regionTitle.textContent.trim().split(/\s+/).map(w => `<span style="opacity:0">${w}</span>`).join(" "); const words = [...regionTitle.children]; new IntersectionObserver(([entry]) => words.forEach((word, i) => { word.getAnimations().forEach(a => a.cancel()); if (entry.isIntersecting) word.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: i * 300, fill: "forwards" }); })).observe(regionTitle); }
 
-// Book on WhatsApp button on every tour card
-function addBookButtons() {
-  document.querySelectorAll(".tour-card").forEach(card => {
-    const body = card.querySelector(".tour-card-body");
-    const name = card.querySelector("h3");
-    if (!body || !name || body.querySelector(".wa-book")) return;
-    const a = document.createElement("a");
-    a.className = "wa-book";
-    a.textContent = "Book on WhatsApp";
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.href = "https://wa.me/254792554088?text=" + encodeURIComponent("Hello, I’d like to book " + name.textContent.trim() + ".");
-    a.style.cssText = "display:block;margin-top:12px;padding:12px;border-radius:30px;background:#d99a2b;color:#1d2a22;text-align:center;font-weight:700;text-decoration:none";
-    body.append(a);
-  });
-}
-new MutationObserver(addBookButtons).observe(document.body, { childList: true, subtree: true });
-window.addEventListener("load", addBookButtons);
-
 // Photos on tour cards: "Tour name": "file in images"
 const tourPhotos = { "Maasai Mara Explorer": "maasai-mara.jpg", "Amboseli & Kilimanjaro": "amboseli.jpg" };
 function addTourPhotos() {
