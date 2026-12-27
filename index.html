@@ -47,6 +47,7 @@
 
     <section id="big-five" aria-label="The Big Five">
       <style>
+        #big-five { margin-bottom:40px; }
         #big-five h2 { text-align:center; }
         .big5 { display:grid; grid-template-columns:repeat(5,1fr); }
         .big5 figure { margin:0; position:relative; aspect-ratio:3/4; display:grid; place-items:center; background:#173f2c; color:#fff; overflow:hidden; }
@@ -108,25 +109,6 @@
           setInterval(() => move(1), 4000);
         })();
       </script>
-    </section>
-
-    <section class="wrap" id="circuits">
-      <style>
-        .circuit-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; margin:20px 0 48px; }
-        .circuit-grid a { min-height:190px; display:flex; align-items:flex-end; padding:16px; border-radius:16px; color:#fff; font-size:1.2rem; font-weight:700; text-decoration:none; background-color:var(--green); background-size:cover; background-position:center; transition:transform .2s; }
-        .circuit-grid a:hover { transform:translateY(-6px); }
-        .circuit-grid span { background:#0007; backdrop-filter:blur(10px); padding:8px 14px; border-radius:12px; }
-      </style>
-      <h2>Explore Kenya by circuit</h2>
-      <div class="circuit-grid">
-        <a href="circuit-nairobi.html" style="background-image:url(images/circuit-nairobi.jpg)"><span>Nairobi</span></a>
-        <a href="circuit-rift.html" style="background-image:url(images/circuit-rift.jpg)"><span>Rift Valley</span></a>
-        <a href="circuit-southern.html" style="background-image:url(images/circuit-southern.jpg)"><span>Southern safari</span></a>
-        <a href="circuit-coast.html" style="background-image:url(images/circuit-coast.jpg)"><span>Coast</span></a>
-        <a href="circuit-central.html" style="background-image:url(images/circuit-central.jpg)"><span>Central highlands</span></a>
-        <a href="circuit-northern.html" style="background-image:url(images/circuit-northern.jpg)"><span>Northern frontier</span></a>
-        <a href="circuit-western.html" style="background-image:url(images/circuit-western.jpg)"><span>Western Kenya</span></a>
-      </div>
     </section>
 
     <section class="destination-content wrap" aria-label="Kenya travel guide">
