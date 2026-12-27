@@ -280,7 +280,7 @@ new MutationObserver(addBookButtons).observe(document.body, { childList: true, s
 window.addEventListener("load", addBookButtons);
 
 // Photos on tour cards: "Tour name": "file in images"
-const tourPhotos = { "Maasai Mara Explorer": "maasai-mara.jpg" };
+const tourPhotos = { "Maasai Mara Explorer": "maasai-mara.jpg", "Amboseli & Kilimanjaro": "amboseli.jpg" };
 function addTourPhotos() {
   document.querySelectorAll(".tour-card").forEach(card => {
     const file = tourPhotos[card.querySelector("h3")?.textContent.trim()];
