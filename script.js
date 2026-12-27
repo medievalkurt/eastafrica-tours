@@ -278,3 +278,23 @@ function addBookButtons() {
 }
 new MutationObserver(addBookButtons).observe(document.body, { childList: true, subtree: true });
 window.addEventListener("load", addBookButtons);
+
+// Photos on tour cards: "Tour name": "file in images"
+const tourPhotos = { "Maasai Mara Explorer": "maasai-mara.jpg" };
+function addTourPhotos() {
+  document.querySelectorAll(".tour-card").forEach(card => {
+    const file = tourPhotos[card.querySelector("h3")?.textContent.trim()];
+    const frame = card.querySelector(".mini-slider");
+    if (!file || !frame || frame.querySelector(".tour-photo")) return;
+    const img = document.createElement("img");
+    img.className = "tour-photo";
+    img.src = "images/" + file;
+    img.alt = card.querySelector("h3").textContent.trim();
+    img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%;z-index:1";
+    frame.style.position = "relative";
+    frame.querySelectorAll(".slide-control, .photo-label, [class*=count]").forEach(e => e.style.display = "none");
+    frame.append(img);
+  });
+}
+new MutationObserver(addTourPhotos).observe(document.body, { childList: true, subtree: true });
+window.addEventListener("load", addTourPhotos);
