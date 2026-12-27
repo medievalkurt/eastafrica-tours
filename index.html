@@ -37,50 +37,6 @@
       <img class="hero-img" src="images/savannah.jpg" alt="Wildlife grazing on a Kenyan savannah at sunset">
     </section>
 
-    <section class="map-glimpse wrap" id="map-glimpse">
-      <style>
-        .map-glimpse { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); margin-top:40px; margin-bottom:40px; border-radius:20px; overflow:hidden; background:var(--green); color:#fff; }
-        .map-glimpse > div { min-width:0; }
-        .parks { position:relative; min-height:360px; }
-        .track { display:flex; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
-        .track figure { flex:0 0 100%; margin:0; position:relative; min-height:360px; display:grid; place-items:center; background:var(--green); scroll-snap-align:start; }
-        .track img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-        .track figcaption { position:absolute; left:16px; bottom:16px; padding:8px 14px; border-radius:12px; background:#0008; color:#fff; font-weight:700; }
-        .parks button { position:absolute; top:45%; width:42px; height:42px; border:0; border-radius:50%; background:#fffd; font-size:1.5rem; cursor:pointer; }
-        .parks .prev { left:12px; }
-        .parks .next { right:12px; }
-        .park-text { padding:40px; align-self:center; }
-        .park-text h2, .park-text p { color:#fff; }
-      </style>
-      <div class="parks" role="group" aria-label="National park photos">
-        <div class="track">
-          <figure><span>Photo coming soon</span><img src="images/maasai-mara.jpg" alt="Maasai Mara" onerror="this.remove()"><figcaption>Maasai Mara</figcaption></figure>
-          <figure><span>Photo coming soon</span><img src="images/amboseli.jpg" alt="Amboseli" onerror="this.remove()"><figcaption>Amboseli</figcaption></figure>
-          <figure><span>Photo coming soon</span><img src="images/tsavo-east-and-west.jpg" alt="Tsavo East and West" onerror="this.remove()"><figcaption>Tsavo East and West</figcaption></figure>
-          <figure><span>Photo coming soon</span><img src="images/nairobi-national-park.jpg" alt="Nairobi National Park" onerror="this.remove()"><figcaption>Nairobi National Park</figcaption></figure>
-          <figure><span>Photo coming soon</span><img src="images/lake-nakuru.jpg" alt="Lake Nakuru" onerror="this.remove()"><figcaption>Lake Nakuru</figcaption></figure>
-          <figure><span>Photo coming soon</span><img src="images/aberdares.jpg" alt="Aberdares" onerror="this.remove()"><figcaption>Aberdares</figcaption></figure>
-          <figure><span>Photo coming soon</span><img src="images/hells-gate.jpg" alt="Hell’s Gate" onerror="this.remove()"><figcaption>Hell’s Gate</figcaption></figure>
-          <figure><span>Photo coming soon</span><img src="images/ruma-national-park.jpg" alt="Ruma National Park" onerror="this.remove()"><figcaption>Ruma National Park</figcaption></figure>
-        </div>
-      </div>
-      <div class="park-text">
-        <h2>Our national parks</h2>
-        <p>From the open plains of the Maasai Mara to the cliffs of Hell’s Gate, find the park that suits your trip.</p>
-        <a class="button button-gold" href="map.html">Explore the map</a>
-      </div>
-      <script>
-        (() => {
-          const track = document.querySelector("#map-glimpse .track");
-          const move = step => {
-            const count = track.children.length;
-            const next = (Math.round(track.scrollLeft / track.clientWidth) + step + count) % count;
-            track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
-          };
-          setInterval(() => move(1), 4000);
-        })();
-      </script>
-    </section>
 
     <section class="intro-section wrap">
       <p class="eyebrow">The heart of East Africa</p>
@@ -88,22 +44,23 @@
       <p>Follow elephant trails beneath Kilimanjaro, find quiet along the Indian Ocean, or share a meal in a lively city market. Our Kenya and East Africa tours bring together the big moments and the little details that make a journey your own.</p>
     </section>
 
-    <section class="wrap" id="circuits">
+
+    <section id="big-five" aria-label="The Big Five">
       <style>
-        .circuit-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; margin:20px 0 48px; }
-        .circuit-grid a { min-height:190px; display:flex; align-items:flex-end; padding:16px; border-radius:16px; color:#fff; font-size:1.2rem; font-weight:700; text-decoration:none; background-color:var(--green); background-size:cover; background-position:center; transition:transform .2s; }
-        .circuit-grid a:hover { transform:translateY(-6px); }
-        .circuit-grid span { background:#0007; backdrop-filter:blur(10px); padding:8px 14px; border-radius:12px; }
+        #big-five h2 { text-align:center; }
+        .big5 { display:grid; grid-template-columns:repeat(5,1fr); }
+        .big5 figure { margin:0; position:relative; aspect-ratio:3/4; display:grid; place-items:center; background:#173f2c; color:#fff; overflow:hidden; }
+        .big5 img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+        .big5 figcaption { position:absolute; left:0; right:0; bottom:0; padding:10px; text-align:center; font-weight:700; background:#0008; color:#fff; }
+        @media (max-width:700px) { .big5 { grid-template-columns:repeat(2,1fr); } .big5 figure:last-child { grid-column:1 / -1; aspect-ratio:3/2; } }
       </style>
-      <h2>Explore Kenya by circuit</h2>
-      <div class="circuit-grid">
-        <a href="circuit-nairobi.html" style="background-image:url(images/circuit-nairobi.jpg)"><span>Nairobi</span></a>
-        <a href="circuit-rift.html" style="background-image:url(images/circuit-rift.jpg)"><span>Rift Valley</span></a>
-        <a href="circuit-southern.html" style="background-image:url(images/circuit-southern.jpg)"><span>Southern safari</span></a>
-        <a href="circuit-coast.html" style="background-image:url(images/circuit-coast.jpg)"><span>Coast</span></a>
-        <a href="circuit-central.html" style="background-image:url(images/circuit-central.jpg)"><span>Central highlands</span></a>
-        <a href="circuit-northern.html" style="background-image:url(images/circuit-northern.jpg)"><span>Northern frontier</span></a>
-        <a href="circuit-western.html" style="background-image:url(images/circuit-western.jpg)"><span>Western Kenya</span></a>
+      <h2>Meet the Big Five</h2>
+      <div class="big5">
+        <figure><span>Photo coming soon</span><img src="images/big5-lion.jpg" alt="Lion" onerror="this.remove()"><figcaption>Lion</figcaption></figure>
+        <figure><span>Photo coming soon</span><img src="images/big5-leopard.jpg" alt="Leopard" onerror="this.remove()"><figcaption>Leopard</figcaption></figure>
+        <figure><span>Photo coming soon</span><img src="images/big5-elephant.jpg" alt="Elephant" onerror="this.remove()"><figcaption>Elephant</figcaption></figure>
+        <figure><span>Photo coming soon</span><img src="images/big5-buffalo.jpg" alt="Buffalo" onerror="this.remove()"><figcaption>Buffalo</figcaption></figure>
+        <figure><span>Photo coming soon</span><img src="images/big5-rhino.jpg" alt="Rhino" onerror="this.remove()"><figcaption>Rhino</figcaption></figure>
       </div>
     </section>
 
@@ -156,6 +113,70 @@
         <div class="pack-grid"><ul><li>Light, breathable layers in neutral colours</li><li>A warm layer for early starts and cool evenings</li><li>Comfortable walking shoes and sandals</li><li>Sun hat, sunglasses and high-SPF sunscreen</li></ul><ul><li>Reusable water bottle and day bag</li><li>Insect repellent and personal medication</li><li>Binoculars for wildlife and birdwatching</li><li>Check baggage limits if your trip includes a light aircraft</li></ul></div>
         <p class="fine-print">Packing needs vary by season and itinerary. Your trip specialist can help you prepare.</p>
       </section>
+    </section>
+
+    <section class="map-glimpse wrap" id="map-glimpse">
+      <style>
+        .map-glimpse { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); margin-top:40px; margin-bottom:40px; border-radius:20px; overflow:hidden; background:var(--green); color:#fff; }
+        .map-glimpse > div { min-width:0; }
+        .parks { position:relative; min-height:360px; }
+        .track { display:flex; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+        .track figure { flex:0 0 100%; margin:0; position:relative; min-height:360px; display:grid; place-items:center; background:var(--green); scroll-snap-align:start; }
+        .track img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+        .track figcaption { position:absolute; left:16px; bottom:16px; padding:8px 14px; border-radius:12px; background:#0008; color:#fff; font-weight:700; }
+        .parks button { position:absolute; top:45%; width:42px; height:42px; border:0; border-radius:50%; background:#fffd; font-size:1.5rem; cursor:pointer; }
+        .parks .prev { left:12px; }
+        .parks .next { right:12px; }
+        .park-text { padding:40px; align-self:center; }
+        .park-text h2, .park-text p { color:#fff; }
+      </style>
+      <div class="parks" role="group" aria-label="National park photos">
+        <div class="track">
+          <figure><span>Photo coming soon</span><img src="images/maasai-mara.jpg" alt="Maasai Mara" onerror="this.remove()"><figcaption>Maasai Mara</figcaption></figure>
+          <figure><span>Photo coming soon</span><img src="images/amboseli.jpg" alt="Amboseli" onerror="this.remove()"><figcaption>Amboseli</figcaption></figure>
+          <figure><span>Photo coming soon</span><img src="images/tsavo-east-and-west.jpg" alt="Tsavo East and West" onerror="this.remove()"><figcaption>Tsavo East and West</figcaption></figure>
+          <figure><span>Photo coming soon</span><img src="images/nairobi-national-park.jpg" alt="Nairobi National Park" onerror="this.remove()"><figcaption>Nairobi National Park</figcaption></figure>
+          <figure><span>Photo coming soon</span><img src="images/lake-nakuru.jpg" alt="Lake Nakuru" onerror="this.remove()"><figcaption>Lake Nakuru</figcaption></figure>
+          <figure><span>Photo coming soon</span><img src="images/aberdares.jpg" alt="Aberdares" onerror="this.remove()"><figcaption>Aberdares</figcaption></figure>
+          <figure><span>Photo coming soon</span><img src="images/hells-gate.jpg" alt="Hell’s Gate" onerror="this.remove()"><figcaption>Hell’s Gate</figcaption></figure>
+          <figure><span>Photo coming soon</span><img src="images/ruma-national-park.jpg" alt="Ruma National Park" onerror="this.remove()"><figcaption>Ruma National Park</figcaption></figure>
+        </div>
+      </div>
+      <div class="park-text">
+        <h2>Our national parks</h2>
+        <p>From the open plains of the Maasai Mara to the cliffs of Hell’s Gate, find the park that suits your trip.</p>
+        <a class="button button-gold" href="map.html">Explore the map</a>
+      </div>
+      <script>
+        (() => {
+          const track = document.querySelector("#map-glimpse .track");
+          const move = step => {
+            const count = track.children.length;
+            const next = (Math.round(track.scrollLeft / track.clientWidth) + step + count) % count;
+            track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
+          };
+          setInterval(() => move(1), 4000);
+        })();
+      </script>
+    </section>
+
+    <section class="wrap" id="circuits">
+      <style>
+        .circuit-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; margin:20px 0 48px; }
+        .circuit-grid a { min-height:190px; display:flex; align-items:flex-end; padding:16px; border-radius:16px; color:#fff; font-size:1.2rem; font-weight:700; text-decoration:none; background-color:var(--green); background-size:cover; background-position:center; transition:transform .2s; }
+        .circuit-grid a:hover { transform:translateY(-6px); }
+        .circuit-grid span { background:#0007; backdrop-filter:blur(10px); padding:8px 14px; border-radius:12px; }
+      </style>
+      <h2>Explore Kenya by circuit</h2>
+      <div class="circuit-grid">
+        <a href="circuit-nairobi.html" style="background-image:url(images/circuit-nairobi.jpg)"><span>Nairobi</span></a>
+        <a href="circuit-rift.html" style="background-image:url(images/circuit-rift.jpg)"><span>Rift Valley</span></a>
+        <a href="circuit-southern.html" style="background-image:url(images/circuit-southern.jpg)"><span>Southern safari</span></a>
+        <a href="circuit-coast.html" style="background-image:url(images/circuit-coast.jpg)"><span>Coast</span></a>
+        <a href="circuit-central.html" style="background-image:url(images/circuit-central.jpg)"><span>Central highlands</span></a>
+        <a href="circuit-northern.html" style="background-image:url(images/circuit-northern.jpg)"><span>Northern frontier</span></a>
+        <a href="circuit-western.html" style="background-image:url(images/circuit-western.jpg)"><span>Western Kenya</span></a>
+      </div>
     </section>
 
     <section id="east-africa" class="countries-section">
