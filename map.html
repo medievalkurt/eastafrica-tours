@@ -1,83 +1,298 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Map of Kenya | Retro Tours</title>
-<link rel="stylesheet" href="styles.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="script.js" defer></script>
-<style>
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;background:#f4f8f7;color:#213638;line-height:1.5}
-  .map-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;padding:20px;max-width:1200px;margin:auto}
-  button{font:inherit;cursor:pointer;border:1px solid #213638;background:#fff;color:#213638;border-radius:20px;padding:7px 14px;margin:0 6px 8px 0}
-  button[aria-pressed="true"]{background:#213638;color:#fff}
-  #list button{display:block;width:100%;text-align:left;border-radius:10px}
-  iframe{width:100%;height:75vh;border:0;border-radius:16px;position:sticky;top:16px}
-  @media(max-width:700px){.map-layout{grid-template-columns:1fr}iframe{height:320px;top:0;order:-1}}
-</style>
-</head>
-<body>
-<div class="offer-bar"><span>SAMPLE OFFER</span> Example savings on selected East Africa trips <a href="tours.html?deal=1">Explore offers <span aria-hidden="true">→</span></a></div>
-<header class="site-header">
-  <a class="brand" href="index.html" aria-label="Retro Tours home"><span class="brand-symbol" aria-hidden="true">R</span><span>RETRO <b>TOURS</b></span></a>
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-  <nav class="nav" id="primary-nav" aria-label="Main navigation">
-    <details class="nav-group"><summary>Destinations</summary><div class="dropdown-menu"><a href="index.html#east-africa">Kenya</a><a href="index.html#east-africa">Tanzania</a><a href="index.html#east-africa">Uganda</a><a href="index.html#east-africa">Rwanda</a></div></details>
-    <details class="nav-group"><summary>Tours</summary><div class="dropdown-menu"><a href="tours.html">All tours</a><a href="tours.html?style=safari">Safari</a><a href="tours.html?style=beach">Beach escapes</a></div></details>
-    <details class="nav-group"><summary>Experiences</summary><div class="dropdown-menu"><a href="index.html#tab-things" data-open-tab="tab-things">Wildlife</a><a href="index.html#tab-food" data-open-tab="tab-food">Food &amp; culture</a><a href="index.html#tab-things" data-open-tab="tab-things">Outdoor adventure</a></div></details>
-    <details class="nav-group"><summary>Deals</summary><div class="dropdown-menu"><a href="tours.html?deal=1">Seasonal offers</a><a href="index.html#brochure">Get a brochure</a></div></details>
-    <a class="nav-link" href="map.html" aria-current="page">Map of Kenya</a>
-    <a class="nav-link" href="index.html#tab-reviews" data-open-tab="tab-reviews">Reviews</a>
-    <a class="button button-small" href="booking.html">Plan your trip</a>
-  </nav>
-</header>
-<main>
-  <div class="map-layout">
-    <section><h1>Map of Kenya</h1><p>Choose a type of landscape, then a place.</p><div id="filters"></div><div id="list"></div></section>
-    <div><iframe id="map" title="Map of Kenya" src="https://www.google.com/maps?q=Kenya&z=6&output=embed"></iframe></div>
-  </div>
-  <section id="circuits">
-    <h2>Explore Kenya by circuit</h2>
-    <div class="circuit-grid">
-      <a href="circuit-nairobi.html" style="background-image:url(images/circuit-nairobi.jpg)"><span>Nairobi</span></a>
-      <a href="circuit-rift.html" style="background-image:url(images/circuit-rift.jpg)"><span>Rift Valley</span></a>
-      <a href="circuit-southern.html" style="background-image:url(images/circuit-southern.jpg)"><span>Southern safari</span></a>
-      <a href="circuit-coast.html" style="background-image:url(images/circuit-coast.jpg)"><span>Coast</span></a>
-      <a href="circuit-central.html" style="background-image:url(images/circuit-central.jpg)"><span>Central highlands</span></a>
-      <a href="circuit-northern.html" style="background-image:url(images/circuit-northern.jpg)"><span>Northern frontier</span></a>
-      <a href="circuit-western.html" style="background-image:url(images/circuit-western.jpg)"><span>Western Kenya</span></a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Map of Kenya | Retro Tours</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="script.js" defer></script>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+        background: #f4f8f7;
+        color: #213638;
+        line-height: 1.5;
+      }
+      .map-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 20px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: auto;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: 1px solid #213638;
+        background: #fff;
+        color: #213638;
+        border-radius: 20px;
+        padding: 7px 14px;
+        margin: 0 6px 8px 0;
+      }
+      button[aria-pressed="true"] {
+        background: #213638;
+        color: #fff;
+      }
+      #list button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border-radius: 10px;
+      }
+      iframe {
+        width: 100%;
+        height: 75vh;
+        border: 0;
+        border-radius: 16px;
+        position: sticky;
+        top: 16px;
+      }
+      @media (max-width: 700px) {
+        .map-layout {
+          grid-template-columns: 1fr;
+        }
+        iframe {
+          height: 320px;
+          top: 0;
+          order: -1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="offer-bar">
+      <span>SAMPLE OFFER</span> Example savings on selected East Africa trips
+      <a href="tours.html?deal=1"
+        >Explore offers <span aria-hidden="true">→</span></a
+      >
     </div>
-  </section>
-</main>
-<script>
-const features = [["Mountains", "Mount Kenya", "Africa’s second-highest mountain, with forest and alpine trekking."], ["Mountains", "Mount Elgon", "An old volcano on the Uganda border, known for its caves."], ["Mountains", "Aberdare Range", "Misty highland forest, moorland and waterfalls."], ["Lakes and rivers", "Lake Victoria", "Africa’s largest lake, shared with Uganda and Tanzania."], ["Lakes and rivers", "Lake Turkana", "A vast lake in the dry north, often called the Jade Sea."], ["Lakes and rivers", "Lake Nakuru", "A Rift Valley soda lake inside a national park."], ["Lakes and rivers", "Tana River", "Kenya’s longest river, flowing to the Indian Ocean."], ["Rift Valley", "Great Rift Valley", "A huge trough running north to south through the country."], ["Rift Valley", "Mount Longonot", "A dormant volcano with a crater rim hike."], ["Rift Valley", "Hell’s Gate", "Tall cliffs and gorges you can explore on foot or by bicycle."], ["Coast", "Diani Beach", "White sand on the south coast."], ["Coast", "Watamu", "Coral reefs, creeks and turtle conservation."], ["Forests", "Kakamega Forest", "A surviving patch of rainforest rich in birds and monkeys."], ["Forests", "Arabuko Sokoke Forest", "A large coastal forest with rare birds."], ["Deserts", "Chalbi Desert", "Open salt flats and sand in northern Kenya."]];
-const list = document.getElementById("list");
-const map = document.getElementById("map");
-function makeButton(parent, html, action) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.innerHTML = html;
-  b.setAttribute("aria-pressed", "false");
-  b.onclick = () => {
-    parent.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    action();
-  };
-  parent.appendChild(b);
-  return b;
-}
-function showList(type) {
-  list.innerHTML = "";
-  features.filter(f => type === "All" || f[0] === type).forEach(([, name, about]) =>
-    makeButton(list, `<strong>${name}</strong><br>${about}`, () => {
-      map.title = "Map of " + name;
-      map.src = `https://www.google.com/maps?q=${encodeURIComponent(name + ", Kenya")}&z=9&output=embed`;
-    }));
-}
-const filters = document.getElementById("filters");
-["All", ...new Set(features.map(f => f[0]))].forEach(t => makeButton(filters, t, () => showList(t)));
-filters.firstChild.setAttribute("aria-pressed", "true");
-showList("All");
-</script>
-</body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Retro Tours home"
+        ><span class="brand-symbol" aria-hidden="true">R</span
+        ><span>RETRO <b>TOURS</b></span></a
+      >
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        Menu
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Main navigation">
+        <details class="nav-group">
+          <summary>Destinations</summary>
+          <div class="dropdown-menu">
+            <a href="index.html#east-africa">Kenya</a
+            ><a href="index.html#east-africa">Tanzania</a
+            ><a href="index.html#east-africa">Uganda</a
+            ><a href="index.html#east-africa">Rwanda</a>
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary>Tours</summary>
+          <div class="dropdown-menu">
+            <a href="tours.html">All tours</a
+            ><a href="tours.html?style=safari">Safari</a
+            ><a href="tours.html?style=beach">Beach escapes</a>
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary>Experiences</summary>
+          <div class="dropdown-menu">
+            <a href="index.html#tab-things" data-open-tab="tab-things"
+              >Wildlife</a
+            ><a href="index.html#tab-food" data-open-tab="tab-food"
+              >Food &amp; culture</a
+            ><a href="index.html#tab-things" data-open-tab="tab-things"
+              >Outdoor adventure</a
+            >
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary>Deals</summary>
+          <div class="dropdown-menu">
+            <a href="tours.html?deal=1">Seasonal offers</a
+            ><a href="index.html#brochure">Get a brochure</a>
+          </div>
+        </details>
+        <a class="nav-link" href="map.html" aria-current="page">Map of Kenya</a>
+        <a
+          class="nav-link"
+          href="index.html#tab-reviews"
+          data-open-tab="tab-reviews"
+          >Reviews</a
+        >
+        <a class="button button-small" href="booking.html">Plan your trip</a>
+      </nav>
+    </header>
+    <main>
+      <div class="map-layout">
+        <section>
+          <h1>Map of Kenya</h1>
+          <p>Choose a type of landscape, then a place.</p>
+          <div id="filters"></div>
+          <div id="list"></div>
+        </section>
+        <div>
+          <iframe
+            id="map"
+            title="Map of Kenya"
+            src="https://www.google.com/maps?q=Kenya&z=6&output=embed"
+          ></iframe>
+        </div>
+      </div>
+      <section id="circuits">
+        <h2>Explore Kenya by circuit</h2>
+        <div class="circuit-grid">
+          <a
+            href="circuit-nairobi.html"
+            style="background-image: url(images/circuit-nairobi.jpg)"
+            ><span>Nairobi</span></a
+          >
+          <a
+            href="circuit-rift.html"
+            style="background-image: url(images/circuit-rift.jpg)"
+            ><span>Rift Valley</span></a
+          >
+          <a
+            href="circuit-southern.html"
+            style="background-image: url(images/circuit-southern.jpg)"
+            ><span>Southern safari</span></a
+          >
+          <a
+            href="circuit-coast.html"
+            style="background-image: url(images/circuit-coast.jpg)"
+            ><span>Coast</span></a
+          >
+          <a
+            href="circuit-central.html"
+            style="background-image: url(images/circuit-central.jpg)"
+            ><span>Central highlands</span></a
+          >
+          <a
+            href="circuit-northern.html"
+            style="background-image: url(images/circuit-northern.jpg)"
+            ><span>Northern frontier</span></a
+          >
+          <a
+            href="circuit-western.html"
+            style="background-image: url(images/circuit-western.jpg)"
+            ><span>Western Kenya</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <script>
+      const features = [
+        [
+          "Mountains",
+          "Mount Kenya",
+          "Africa’s second-highest mountain, with forest and alpine trekking.",
+        ],
+        [
+          "Mountains",
+          "Mount Elgon",
+          "An old volcano on the Uganda border, known for its caves.",
+        ],
+        [
+          "Mountains",
+          "Aberdare Range",
+          "Misty highland forest, moorland and waterfalls.",
+        ],
+        [
+          "Lakes and rivers",
+          "Lake Victoria",
+          "Africa’s largest lake, shared with Uganda and Tanzania.",
+        ],
+        [
+          "Lakes and rivers",
+          "Lake Turkana",
+          "A vast lake in the dry north, often called the Jade Sea.",
+        ],
+        [
+          "Lakes and rivers",
+          "Lake Nakuru",
+          "A Rift Valley soda lake inside a national park.",
+        ],
+        [
+          "Lakes and rivers",
+          "Tana River",
+          "Kenya’s longest river, flowing to the Indian Ocean.",
+        ],
+        [
+          "Rift Valley",
+          "Great Rift Valley",
+          "A huge trough running north to south through the country.",
+        ],
+        [
+          "Rift Valley",
+          "Mount Longonot",
+          "A dormant volcano with a crater rim hike.",
+        ],
+        [
+          "Rift Valley",
+          "Hell’s Gate",
+          "Tall cliffs and gorges you can explore on foot or by bicycle.",
+        ],
+        ["Coast", "Diani Beach", "White sand on the south coast."],
+        ["Coast", "Watamu", "Coral reefs, creeks and turtle conservation."],
+        [
+          "Forests",
+          "Kakamega Forest",
+          "A surviving patch of rainforest rich in birds and monkeys.",
+        ],
+        [
+          "Forests",
+          "Arabuko Sokoke Forest",
+          "A large coastal forest with rare birds.",
+        ],
+        [
+          "Deserts",
+          "Chalbi Desert",
+          "Open salt flats and sand in northern Kenya.",
+        ],
+      ];
+      const list = document.getElementById("list");
+      const map = document.getElementById("map");
+      function makeButton(parent, html, action) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.innerHTML = html;
+        b.setAttribute("aria-pressed", "false");
+        b.onclick = () => {
+          parent
+            .querySelectorAll("button")
+            .forEach((x) => x.setAttribute("aria-pressed", x === b));
+          action();
+        };
+        parent.appendChild(b);
+        return b;
+      }
+      function showList(type) {
+        list.innerHTML = "";
+        features
+          .filter((f) => type === "All" || f[0] === type)
+          .forEach(([, name, about]) =>
+            makeButton(list, `<strong>${name}</strong><br>${about}`, () => {
+              map.title = "Map of " + name;
+              map.src = `https://www.google.com/maps?q=${encodeURIComponent(name + ", Kenya")}&z=9&output=embed`;
+            }),
+          );
+      }
+      const filters = document.getElementById("filters");
+      ["All", ...new Set(features.map((f) => f[0]))].forEach((t) =>
+        makeButton(filters, t, () => showList(t)),
+      );
+      filters.firstChild.setAttribute("aria-pressed", "true");
+      showList("All");
+    </script>
+  </body>
 </html>
